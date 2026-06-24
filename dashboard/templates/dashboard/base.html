@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}APEX{% endblock %} | Cloud Engineering Dashboard</title>
+    <link rel="stylesheet" href="{% static 'dashboard/style.css' %}">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-icon">🏎️</span>
+                <span class="brand-text">APEX</span>
+                <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close menu">✕</button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="{% url 'home' %}" class="nav-link {% if active_page == 'home' %}active{% endif %}">
+                    <span>🏁</span> Dashboard
+                </a>
+                <a href="{% url 'dsa' %}" class="nav-link {% if active_page == 'dsa' %}active{% endif %}">
+                    <span>📚</span> DSA
+                </a>
+                <a href="{% url 'cloud' %}" class="nav-link {% if active_page == 'cloud' %}active{% endif %}">
+                    <span>☁️</span> Cloud
+                </a>
+                <a href="{% url 'projects' %}" class="nav-link {% if active_page == 'projects' %}active{% endif %}">
+                    <span>🛠</span> Projects
+                </a>
+                <a href="{% url 'journal' %}" class="nav-link {% if active_page == 'journal' %}active{% endif %}">
+                    <span>📓</span> Journal
+                </a>
+                <a href="{% url 'achievements' %}" class="nav-link {% if active_page == 'achievements' %}active{% endif %}">
+                    <span>🏅</span> Achievements
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="mobile-header">
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <span class="mobile-title">🏎️ APEX</span>
+            </header>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <script src="{% static 'dashboard/app.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

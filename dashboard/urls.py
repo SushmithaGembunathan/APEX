@@ -1,17 +1,15 @@
 from django.urls import path
-from .views import home, add_dsa, add_task, toggle_task
+
+from . import views
 
 urlpatterns = [
-    path('', home, name='home'),
-    path('add-dsa/', add_dsa, name='add_dsa'),
-    path(
-        "add-task/",
-        add_task,
-        name="add_task"
-    ),
-    path(
-        'toggle-task/<int:task_id>/',
-        toggle_task,
-        name='toggle_task'
-    ),
+    path('', views.home, name='home'),
+    path('toggle-task/<int:task_id>/', views.toggle_task, name='toggle_task'),
+    path('dsa/', views.dsa_page, name='dsa'),
+    path('toggle-dsa/<int:problem_id>/', views.toggle_dsa, name='toggle_dsa'),
+    path('cloud/', views.cloud_page, name='cloud'),
+    path('cloud/<int:topic_id>/', views.update_cloud_topic, name='update_cloud_topic'),
+    path('projects/', views.projects_page, name='projects'),
+    path('journal/', views.journal_page, name='journal'),
+    path('achievements/', views.achievements_page, name='achievements'),
 ]

@@ -1,0 +1,31 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Journal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📓 Journal</h1>
+    <p class="subtitle">Daily notes from your engineering journey</p>
+</div>
+
+<div class="glass-card">
+    <h2>New Entry</h2>
+    <form method="POST" class="journal-form">
+        {% csrf_token %}
+        {{ form.date }}
+        {{ form.notes }}
+        <button type="submit" class="btn-primary">Save Entry</button>
+    </form>
+</div>
+
+<div class="journal-entries">
+    {% for entry in entries %}
+    <div class="glass-card journal-entry">
+        <div class="entry-date">{{ entry.date|date:"F j, Y" }}</div>
+        <p class="entry-notes">{{ entry.notes|linebreaksbr }}</p>
+    </div>
+    {% empty %}
+    <p class="empty-state">No journal entries yet. Write your first note above.</p>
+    {% endfor %}
+</div>
+{% endblock %}

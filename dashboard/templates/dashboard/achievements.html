@@ -1,0 +1,25 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Achievements{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🏅 Achievements</h1>
+    <p class="subtitle">{{ earned_count }} / {{ total_count }} badges earned</p>
+</div>
+
+<div class="achievement-grid">
+    {% for achievement in achievements %}
+    <div class="card achievement-card {% if achievement.is_earned %}earned{% else %}locked{% endif %}">
+        <span class="achievement-icon">{{ achievement.icon }}</span>
+        <h3>{{ achievement.name }}</h3>
+        <p>{{ achievement.description }}</p>
+        {% if achievement.is_earned %}
+        <span class="earned-date">Earned {{ achievement.earned_at|date:"M j, Y" }}</span>
+        {% else %}
+        <span class="locked-label">Locked</span>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

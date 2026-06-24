@@ -1,0 +1,74 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🛠 Project Tracker</h1>
+    <p class="subtitle">Build, ship, and track your cloud projects</p>
+</div>
+
+<div class="glass-card">
+    <h2>Add Project</h2>
+    <form method="POST" class="project-form">
+        {% csrf_token %}
+        <div class="form-grid">
+            {{ form.project_name }}
+            {{ form.status }}
+            {{ form.progress }}
+            {{ form.start_date }}
+            {{ form.end_date }}
+        </div>
+        {{ form.description }}
+        <button type="submit" class="btn-primary">Add Project</button>
+    </form>
+</div>
+
+<div class="project-cards">
+    {% for project in projects %}
+    <div class="card project-card status-{{ project.status|lower }}">
+        <div class="project-header">
+            <h3>{{ project.project_name }}</h3>
+            <span class="badge badge-status">{{ project.status }}</span>
+        </div>
+        {% if project.description %}
+        <p class="project-desc">{{ project.description }}</p>
+        {% endif %}
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: {{ project.progress }}%;"></div>
+        </div>
+        <p class="progress-label">{{ project.progress }}% complete</p>
+        <div class="project-dates">
+            {% if project.start_date %}
+            <span>Start: {{ project.start_date }}</span>
+            {% endif %}
+            {% if project.end_date %}
+            <span>End: {{ project.end_date }}</span>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <p class="empty-state">No projects yet. Add your first build above.</p>
+    {% endfor %}
+</div>
+
+{% if projects %}
+<div class="glass-card timeline-section">
+    <h2>Timeline</h2>
+    <div class="timeline">
+        {% for project in projects %}
+        <div class="timeline-item">
+            <div class="timeline-dot status-{{ project.status|lower }}"></div>
+            <div class="timeline-content">
+                <h4>{{ project.project_name }}</h4>
+                <p>{{ project.status }} — {{ project.progress }}%</p>
+                {% if project.start_date %}
+                <small>{{ project.start_date }}{% if project.end_date %} → {{ project.end_date }}{% endif %}</small>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

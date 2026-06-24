@@ -1,175 +1,131 @@
-{% load static %}
+{% extends 'dashboard/base.html' %}
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>APEX</title>
-    <link rel="stylesheet" href="{% static 'dashboard/style.css' %}">
-</head>
-<body>
+{% block title %}Dashboard{% endblock %}
 
-    <div class="container">
+{% block content %}
+<div class="page-header">
+    <h1>🏎️ APEX</h1>
+    <p class="subtitle">Cloud Engineering Journey — Career Mode</p>
+</div>
 
-        <h1>🏎️ APEX</h1>
+<div class="driver-banner glass-card">
+    <div class="driver-info">
+        <span class="driver-label">Current Driver Level</span>
+        <span class="driver-level">{{ driver_level }}</span>
+    </div>
+    <div class="driver-stat">
+        <span class="stat-value">{{ streak.overall_streak }}</span>
+        <span class="stat-label">Overall Streak 🔥</span>
+    </div>
+</div>
 
-        <p class="subtitle">
-            Cloud Engineering Journey Dashboard
-        </p>
-
-        <div class="cards">
-
-            <div class="card">
-                <h2>DSA</h2>
-                <p>0 / 150 Problems</p>
-            </div>
-
-            <div class="card">
-                <h2>Linux</h2>
-                <p>0 Topics</p>
-            </div>
-
-            <div class="card">
-                <h2>AWS</h2>
-                <p>0 Topics</p>
-            </div>
-
-            <div class="card">
-                <h2>Projects</h2>
-                <p>0 Completed</p>
-            </div>
-
-        </div>
-
-        <div class="streak-section">
-
-    <h2>🔥 Overall Streak</h2>
-
-    <div class="cards">
-
-    <div class="card">
+<div class="cards grid-4">
+    <div class="card stat-card">
         <h2>📚 DSA</h2>
-        <p>{{ streak.dsa_streak }}</p>
+        <p class="stat-number">{{ dsa_solved }}</p>
+        <p class="stat-detail">Problems Solved</p>
     </div>
-
-    <div class="card">
+    <div class="card stat-card">
         <h2>☁️ Cloud</h2>
-        <p>{{ streak.cloud_streak }}</p>
+        <p class="stat-number">{{ cloud_completed }}</p>
+        <p class="stat-detail">Topics Completed</p>
     </div>
+    <div class="card stat-card">
+        <h2>🛠 Projects</h2>
+        <p class="stat-number">{{ projects_done }}</p>
+        <p class="stat-detail">Completed</p>
+    </div>
+    <div class="card stat-card">
+        <h2>📋 Today</h2>
+        <p class="stat-number">{{ completed_tasks }}/{{ total_tasks }}</p>
+        <p class="stat-detail">Tasks Done</p>
+    </div>
+</div>
 
-        <div class="card">
-            <h2>🛠 Projects</h2>
-            <p>{{ streak.project_streak }}</p>
+<div class="streak-section glass-card">
+    <h2>🔥 Streak System</h2>
+    <div class="cards grid-4">
+        <div class="card streak-card">
+            <h3>Overall</h3>
+            <p class="streak-number">{{ streak.overall_streak }}</p>
+            <p class="streak-hint">All categories complete</p>
         </div>
+        <div class="card streak-card">
+            <h3>📚 DSA</h3>
+            <p class="streak-number">{{ streak.dsa_streak }}</p>
+            <p class="streak-hint">All DSA tasks done</p>
+        </div>
+        <div class="card streak-card">
+            <h3>☁️ Cloud</h3>
+            <p class="streak-number">{{ streak.cloud_streak }}</p>
+            <p class="streak-hint">All Cloud tasks done</p>
+        </div>
+        <div class="card streak-card">
+            <h3>🛠 Project</h3>
+            <p class="streak-number">{{ streak.project_streak }}</p>
+            <p class="streak-hint">All Project tasks done</p>
+        </div>
+    </div>
+</div>
 
+<div class="circuit-card glass-card">
+    <h2>🏁 Current Circuit</h2>
+    <div class="circuit-info">
+        <h3>{{ circuit.name }}</h3>
+        <p>{{ circuit.country }}</p>
+        <p class="circuit-progress-text">{{ progress }}% Complete Today</p>
     </div>
 
+    <div class="race-track">
+        <span class="track-marker start">🏁</span>
+        <div class="track-line">
+            <div class="track-fill" style="width: {{ progress }}%;"></div>
+            <span class="race-car" style="left: calc({{ progress }}% - 12px);">🏎️</span>
+        </div>
+        <span class="track-marker finish">🏆</span>
+    </div>
 </div>
 
-
-<div class="circuit-card">
-
-    <h2>🏁 Current Circuit</h2>
-
-    <h3>{{ circuit.name }}</h3>
-
-    <p>{{ circuit.country }}</p>
-
-    <p>{{ circuit.progress }}% Complete</p>
-
-</div>
-
-
-<<div class="daily-card">
-
+<div class="daily-card glass-card">
     <h2>📋 Today's Tasks</h2>
 
-    <!-- Quick Add Buttons -->
-
     <div class="quick-add">
-
-    <button type="button"
-            onclick="document.getElementById('id_category').value='DSA'">
-        📚 DSA
-    </button>
-
-    <button type="button"
-            onclick="document.getElementById('id_category').value='Cloud'">
-        ☁️ Cloud
-    </button>
-
-    <button type="button"
-            onclick="document.getElementById('id_category').value='Project'">
-        🛠 Project
-    </button>
-
+        <button type="button" onclick="setCategory('DSA')" class="quick-btn">📚 DSA</button>
+        <button type="button" onclick="setCategory('Cloud')" class="quick-btn">☁️ Cloud</button>
+        <button type="button" onclick="setCategory('Project')" class="quick-btn">🛠 Project</button>
     </div>
 
-    <!-- Add Task Form -->
+    <form method="POST" class="task-form inline-form">
+        {% csrf_token %}
+        {{ task_form.task_name }}
+        {{ task_form.category }}
+        <button type="submit" class="btn-primary">Add Task</button>
+    </form>
 
-    <div class="task-form">
-
-        <form method="POST">
-
-            {% csrf_token %}
-
-            {{ task_form.task_name }}
-
-            {{ task_form.category }}
-
-            <button type="submit">
-                Add Task
-            </button>
-
-        </form>
-
+    <div class="task-list">
+        {% for task in tasks %}
+        <div class="task-item {% if task.completed %}completed{% endif %}">
+            <form method="POST" action="{% url 'toggle_task' task.id %}" class="task-toggle-form">
+                {% csrf_token %}
+                <label class="task-checkbox-label">
+                    <input type="checkbox" {% if task.completed %}checked{% endif %} onchange="this.form.submit()">
+                    <span class="task-name">{{ task.task_name }}</span>
+                    <span class="task-category badge badge-{{ task.category|lower }}">{{ task.category }}</span>
+                </label>
+            </form>
+        </div>
+        {% empty %}
+        <p class="empty-state">No tasks added for today. Add your first task above!</p>
+        {% endfor %}
     </div>
-
-    <hr>
-
-    <!-- Task List -->
-
-    {% for task in tasks %}
-
-        <a href="/toggle-task/{{ task.id }}/"
-           class="task-link">
-
-            <div class="task-item">
-
-                {% if task.completed %}
-                    ✅
-                {% else %}
-                    ⬜
-                {% endif %}
-
-                {{ task.task_name }}
-
-                <span class="task-category">
-                    ({{ task.category }})
-                </span>
-
-            </div>
-
-        </a>
-
-    {% empty %}
-
-        <p>No tasks added for today.</p>
-
-    {% endfor %}
-
 </div>
+{% endblock %}
 
+{% block extra_js %}
 <script>
-
-function setCategory(category){
-
-    document.getElementById("id_category").value = category;
-
+function setCategory(category) {
+    const select = document.getElementById('id_category');
+    if (select) select.value = category;
 }
-
 </script>
-
-    </div>
-
-</body>
-</html>
+{% endblock %}

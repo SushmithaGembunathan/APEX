@@ -1,0 +1,77 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}DSA{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📚 DSA Tracker</h1>
+    <p class="subtitle">Data Structures & Algorithms Progress</p>
+</div>
+
+<div class="cards grid-3">
+    <div class="card stat-card">
+        <h2>Total Solved</h2>
+        <p class="stat-number">{{ solved }} / {{ total }}</p>
+    </div>
+    <div class="card stat-card wide-card">
+        <h2>Overall Progress</h2>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: {{ progress_pct }}%;"></div>
+        </div>
+        <p class="progress-label">{{ progress_pct }}%</p>
+    </div>
+</div>
+
+<div class="glass-card">
+    <h2>Add Problem</h2>
+    <form method="POST" class="inline-form grid-form">
+        {% csrf_token %}
+        {{ form.problem_name }}
+        {{ form.topic }}
+        {{ form.difficulty }}
+        <label class="checkbox-inline">
+            {{ form.completed }} Completed
+        </label>
+        <button type="submit" class="btn-primary">Add Problem</button>
+    </form>
+</div>
+
+<div class="glass-card">
+    <h2>Topic Statistics</h2>
+    <div class="topic-stats">
+        {% for stat in topic_stats %}
+        <div class="topic-stat-row">
+            <span class="topic-name">{{ stat.topic }}</span>
+            <div class="progress-bar small">
+                {% widthratio stat.solved stat.total 100 as topic_pct %}
+                <div class="progress-fill" style="width: {% if stat.total %}{{ topic_pct }}{% else %}0{% endif %}%;"></div>
+            </div>
+            <span class="topic-count">{{ stat.solved }}/{{ stat.total }}</span>
+        </div>
+        {% empty %}
+        <p class="empty-state">No problems yet. Add your first one above.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="glass-card">
+    <h2>All Problems</h2>
+    <div class="problem-list">
+        {% for problem in problems %}
+        <div class="problem-item {% if problem.completed %}completed{% endif %}">
+            <form method="POST" action="{% url 'toggle_dsa' problem.id %}">
+                {% csrf_token %}
+                <label class="task-checkbox-label">
+                    <input type="checkbox" {% if problem.completed %}checked{% endif %} onchange="this.form.submit()">
+                    <span class="task-name">{{ problem.problem_name }}</span>
+                    <span class="badge">{{ problem.topic }}</span>
+                    <span class="badge badge-difficulty-{{ problem.difficulty|lower }}">{{ problem.difficulty }}</span>
+                </label>
+            </form>
+        </div>
+        {% empty %}
+        <p class="empty-state">No DSA problems tracked yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

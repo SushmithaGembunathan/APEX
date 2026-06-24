@@ -1,0 +1,39 @@
+{% extends 'dashboard/base.html' %}
+
+{% block title %}Cloud{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>☁️ Cloud Engineering</h1>
+    <p class="subtitle">Linux · Networking · AWS</p>
+</div>
+
+{% for section in category_data %}
+<div class="glass-card cloud-section">
+    <div class="section-header">
+        <h2>{{ section.name }}</h2>
+        <span class="section-pct">{{ section.stats.pct }}% complete</span>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill" style="width: {{ section.stats.pct }}%;"></div>
+    </div>
+
+    <div class="cloud-topics">
+        {% for topic in section.topics %}
+        <div class="cloud-topic-item status-{{ topic.status }}">
+            <span class="topic-title">{{ topic.topic_name }}</span>
+            <form method="POST" action="{% url 'update_cloud_topic' topic.id %}" class="status-form">
+                {% csrf_token %}
+                <select name="status" class="form-select status-select" onchange="this.form.submit()">
+                    <option value="not_started" {% if topic.status == 'not_started' %}selected{% endif %}>Not Started</option>
+                    <option value="in_progress" {% if topic.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+                    <option value="completed" {% if topic.status == 'completed' %}selected{% endif %}>Completed</option>
+                </select>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endfor %}
+{% endblock %}
