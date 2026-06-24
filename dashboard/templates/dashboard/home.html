@@ -40,15 +40,134 @@
 
         </div>
 
-        <div class="mission">
-            <h2>🎯 Mission Control</h2>
+        <div class="streak-section">
 
-            <ul>
-                <li>Learn Python</li>
-                <li>Learn Linux</li>
-                <li>Start AWS</li>
-            </ul>
+    <h2>🔥 Overall Streak</h2>
+
+    <div class="cards">
+
+    <div class="card">
+        <h2>📚 DSA</h2>
+        <p>{{ streak.dsa_streak }}</p>
+    </div>
+
+    <div class="card">
+        <h2>☁️ Cloud</h2>
+        <p>{{ streak.cloud_streak }}</p>
+    </div>
+
+        <div class="card">
+            <h2>🛠 Projects</h2>
+            <p>{{ streak.project_streak }}</p>
         </div>
+
+    </div>
+
+</div>
+
+
+<div class="circuit-card">
+
+    <h2>🏁 Current Circuit</h2>
+
+    <h3>{{ circuit.name }}</h3>
+
+    <p>{{ circuit.country }}</p>
+
+    <p>{{ circuit.progress }}% Complete</p>
+
+</div>
+
+
+<<div class="daily-card">
+
+    <h2>📋 Today's Tasks</h2>
+
+    <!-- Quick Add Buttons -->
+
+    <div class="quick-add">
+
+    <button type="button"
+            onclick="document.getElementById('id_category').value='DSA'">
+        📚 DSA
+    </button>
+
+    <button type="button"
+            onclick="document.getElementById('id_category').value='Cloud'">
+        ☁️ Cloud
+    </button>
+
+    <button type="button"
+            onclick="document.getElementById('id_category').value='Project'">
+        🛠 Project
+    </button>
+
+    </div>
+
+    <!-- Add Task Form -->
+
+    <div class="task-form">
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ task_form.task_name }}
+
+            {{ task_form.category }}
+
+            <button type="submit">
+                Add Task
+            </button>
+
+        </form>
+
+    </div>
+
+    <hr>
+
+    <!-- Task List -->
+
+    {% for task in tasks %}
+
+        <a href="/toggle-task/{{ task.id }}/"
+           class="task-link">
+
+            <div class="task-item">
+
+                {% if task.completed %}
+                    ✅
+                {% else %}
+                    ⬜
+                {% endif %}
+
+                {{ task.task_name }}
+
+                <span class="task-category">
+                    ({{ task.category }})
+                </span>
+
+            </div>
+
+        </a>
+
+    {% empty %}
+
+        <p>No tasks added for today.</p>
+
+    {% endfor %}
+
+</div>
+
+<script>
+
+function setCategory(category){
+
+    document.getElementById("id_category").value = category;
+
+}
+
+</script>
 
     </div>
 

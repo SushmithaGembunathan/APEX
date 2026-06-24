@@ -84,3 +84,67 @@ h1{
     padding:20px;
     border-radius:15px;
 }
+
+.streak-section,
+.daily-card,
+.circuit-card{
+
+    margin-top:25px;
+
+    background: rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(12px);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    border-radius:20px;
+
+    padding:25px;
+}
+
+.task-item{
+
+    margin:12px 0;
+
+    font-size:18px;
+}
+
+.task-link{
+    text-decoration:none;
+    color:white;
+}
+
+.quick-add{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-bottom:20px;
+
+    flex-wrap:wrap;
+}
+
+.quick-add button{
+
+    background:rgba(255,255,255,0.1);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    color:white;
+
+    padding:10px 15px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.quick-add button:hover{
+
+    transform:translateY(-2px);
+
+    background:rgba(255,255,255,0.2);
+}
